@@ -1,0 +1,22 @@
+link_request get 'page://self/index#link=self:goIndex'
+├── uri: page://self/index
+├── method: GET
+├── links[0]: self:goIndex
+├── resource_request get 'page://self/index'
+│   ├── uri: page://self/index
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request get 'page://self/index?name=BEAR'
+│   ├── uri: page://self/index
+│   ├── method: GET
+│   ├── params.name: BEAR
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

@@ -13,6 +13,7 @@
 !/var/tmp/di/
 /var/tmp/di/*
 !var/tmp/di/.gitkeep
+/var/build/
 /tests/Http/log/*
 !/tests/Http/log/.gitkeep
 phpunit.xml

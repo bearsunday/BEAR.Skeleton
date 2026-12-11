@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `tests/Hypermedia/WorkflowTest` and `tests/Http/WorkflowTest` are replaced by the story tests
 - Requires bear/devtools 1.9 and bear/event-sourcing 0.4
 
+### Fixed
+- `.gitignore` ignores `var/build/`, where bear/package writes each context's compiled DI scripts when the app or its tests run
+
 ## [1.19.0] - 2026-11-11
 
 ### Added

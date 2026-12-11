@@ -16,6 +16,8 @@
     composer cache get /       // request a page with the cache store (dev-cache-cli-hal-app)
     composer test              // run unit test
     composer tests             // test and quality checks
+    composer story:accept      // promote received story golden snapshots
+    composer story:docs        // generate Story Docs in docs/stories
     composer coverage          // test coverage
     composer cs-fix            // fix the coding standard
     composer doc               // generate API document

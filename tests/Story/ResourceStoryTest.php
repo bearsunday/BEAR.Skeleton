@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BEAR\Skeleton\Story;
+
+use BEAR\Dev\Story\AbstractStoryTest;
+use BEAR\Dev\Story\StoryResource;
+use BEAR\Resource\ResourceInterface;
+use Override;
+use PHPUnit\Framework\Attributes\DataProviderExternal;
+
+class ResourceStoryTest extends AbstractStoryTest
+{
+    #[Override]
+    protected function newResource(): ResourceInterface
+    {
+        return StoryResource::create('BEAR\Skeleton');
+    }
+
+    /** @param array<string, mixed> $body */
+    #[DataProviderExternal(Stories::class, 'followable')]
+    public function testStory(string $uri, int $code, string $path, array $body, mixed ...$meta): void
+    {
+        unset($meta);
+        $this->assertStory($uri, $code, $path, $body);
+    }
+}

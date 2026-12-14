@@ -39,6 +39,7 @@ With a cache store, an edited resource shows after you restart the server (APCu)
 
 - [Observing requests](https://github.com/bearsunday/BEAR.EventSourcing#what-dev-observation-produces) — what each request records in the `dev-` contexts
 - API docs — `composer doc` generates them in `docs/`; start at `docs/index.html` (generated)
+- Story Docs — `composer story:docs` generates them in `docs/stories/`. On each push to the default branch, `.github/workflows/story-docs.yml` builds them as HTML and uploads the run's `story-docs` artifact; read it with `gh run download <run-id> --name story-docs --dir story-docs` and `php -S 127.0.0.1:8080 -t story-docs`. Set `PUBLISH_TO: github-pages` in the workflow to deploy them to GitHub Pages instead (Settings > Pages > Source: GitHub Actions). A deploy replaces the whole site, including one published by `alps.yml` or `apidoc.yml`, and in a private repository it fails unless the site is private, which GitHub Enterprise Cloud offers
 
 ## Links
 

@@ -5,11 +5,8 @@
     <testsuite name="resource">
       <directory>tests/Resource</directory>
     </testsuite>
-    <testsuite name="hypermedia">
-      <directory>tests/Hypermedia</directory>
-    </testsuite>
-    <testsuite name="http">
-      <directory>tests/Http</directory>
+    <testsuite name="story">
+      <directory>tests/Story</directory>
     </testsuite>
   </testsuites>
   <source>

@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Story tests in `tests/Story/`: each story in `Stories.php` is a URI that follows links. `ResourceStoryTest` runs it in process and compares the requests made with the approved snapshot in `tests/Story/golden/`; `HttpStoryTest` runs it over HTTP and logs the exchange in `tests/Http/log/http/`
+- `composer story:accept` approves a changed snapshot, and `composer story:docs` generates Story Docs in `docs/stories/`
+
+### Changed
+- `tests/Hypermedia/WorkflowTest` and `tests/Http/WorkflowTest` are replaced by the story tests
+- Requires bear/devtools 1.9 and bear/event-sourcing 0.4
+
+### Fixed
+- `.gitignore` ignores `var/build/`, where bear/package writes each context's compiled DI scripts when the app or its tests run
+
 ## [1.19.0] - 2026-11-11
 
 ### Added

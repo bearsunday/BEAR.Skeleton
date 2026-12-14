@@ -5,34 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.19.0] - 2026-12-14
 
 ### Added
 - Story tests in `tests/Story/`: each story in `Stories.php` is a URI that follows links. `ResourceStoryTest` runs it in process and compares the requests made with the approved snapshot in `tests/Story/golden/`; `HttpStoryTest` runs it over HTTP and logs the exchange in `tests/Http/log/http/`
 - `composer story:accept` approves a changed snapshot, and `composer story:docs` generates Story Docs in `docs/stories/`
+- `composer cache get /` requests a page in `dev-cache-cli-hal-app`, with a local cache store for development, so a CLI request shows hits as `composer serve` does
+- `composer-require-checker.json` lists `DevObservationModule`: `DevModule` uses it from bear/event-sourcing, a development dependency, and only development contexts load `DevModule`
 - `AGENTS.md` (imported by `CLAUDE.md`) points coding agents at the README, `composer tests`, the BEAR.Sunday manual for LLMs, and BEAR.Kata
 
 ### Changed
 - `tests/Hypermedia/WorkflowTest` and `tests/Http/WorkflowTest` are replaced by the story tests
+- The `dev-` context records each request's resource requests together with their cache decisions (bear/event-sourcing `DevObservationModule`, added to `require-dev`) in `var/log/{context}/events`, instead of the cache decisions alone in `var/log/{context}/query-repository`
+- Requires PHP 8.4
+- Every other dependency now names the newest version it can resolve to instead of a range: `bear/*`, `ray/*`, `symfony/cache` 8, PHPUnit 13, Psalm 7 with `bear/security` 0.4, PHPStan and PHPMD. `composer tests`'s `phpmd` script moved to PHPMD 3's `analyze` CLI
 - Requires bear/devtools 1.9 and bear/event-sourcing 0.4
+- Code is checked with bear/coding-standard (`<rule ref="BearSunday">`): the Doctrine standard plus the BEAR.Sunday rules, including the excludes `phpcs.xml` used to list itself
+- `roave/security-advisories` removed from `require-dev`
 - The README of a new project has five sections (Description, Setup, Usage, Documentation, Links), and links to BEAR.EventSourcing for what each request records
 
 ### Fixed
 - `.gitignore` ignores `var/build/`, where bear/package writes each context's compiled DI scripts when the app or its tests run
-
-## [1.19.0] - 2026-11-11
-
-### Added
-- `composer cache get /` requests a page in `dev-cache-cli-hal-app`, with a local cache store for development, so a CLI request shows hits as `composer serve` does
-- `composer-require-checker.json` lists `DevObservationModule`: `DevModule` uses it from bear/event-sourcing, a development dependency, and only development contexts load `DevModule`
-
-### Changed
-- `tests/Hypermedia/WorkflowTest` extends bear/devtools' `AbstractWorkflowTest`: it builds its resource client in `newResource()` and follows the `goIndex` link `Index` now declares with `follow()`. `tests/Http/WorkflowTest` runs the same scenario over HTTP
-- The `dev-` context records each request's resource requests together with their cache decisions (bear/event-sourcing `DevObservationModule`, added to `require-dev`) in `var/log/{context}/events`, instead of the cache decisions alone in `var/log/{context}/query-repository`
-- Requires PHP 8.4
-- Every other dependency now names the newest version it can resolve to instead of a range: `bear/*`, `ray/*`, `symfony/cache` 8, PHPUnit 13, Psalm 7 with `bear/security` 0.4, PHPStan and PHPMD. `composer tests`'s `phpmd` script moved to PHPMD 3's `analyze` CLI
-- Code is checked with bear/coding-standard (`<rule ref="BearSunday">`): the Doctrine standard plus the BEAR.Sunday rules, including the excludes `phpcs.xml` used to list itself
-- `roave/security-advisories` removed from `require-dev`
 
 ## [1.18.0] - 2026-11-11
 
@@ -90,6 +83,9 @@ write directory. Without `APP_WRITE_DIR` nothing changes: the application writes
 - Keep `.github` on project installation
 - psalm.xml taint analysis configuration
 
+[1.19.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.18.0...1.19.0
+[1.18.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.17.0...1.18.0
+[1.17.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.16.0...1.17.0
 [1.16.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.15.0...1.16.0
 [1.15.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.14.0...1.15.0
 [1.14.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.13.0...1.14.0

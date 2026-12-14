@@ -153,6 +153,7 @@ final class Install
         rename($projectRoot . '/README.proj.md', $projectRoot . '/README.md');
         rename($projectRoot . '/.gitattributes.txt', $projectRoot . '/.gitattributes');
         $this->replaceFile('{php_version}', (string) PHP_VERSION_ID, $projectRoot . '/phpcs.xml');
+        $this->replaceFile('{php}', substr((string) phpversion(), 0, 3), $projectRoot . '/README.md');
     }
 
     private function replaceFile(string $search, string $replace, string $file): void

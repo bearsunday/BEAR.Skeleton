@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - `tests/Hypermedia/WorkflowTest` and `tests/Http/WorkflowTest` are replaced by the story tests
 - Requires bear/devtools 1.9 and bear/event-sourcing 0.4
+- The README of a new project has five sections (Description, Setup, Usage, Documentation, Links), and the guide to observing requests and the cache moves to `docs/observe.md`
 
 ### Fixed
 - `.gitignore` ignores `var/build/`, where bear/package writes each context's compiled DI scripts when the app or its tests run

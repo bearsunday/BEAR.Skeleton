@@ -31,9 +31,13 @@ Open http://127.0.0.1:8080/ in a browser. `composer run-script --list` shows the
 | `composer cache` | `dev-cache-cli-hal-app` | local (APCu or files) |
 | `composer serve` | `dev-cache-hal-app` | local (APCu or files) |
 
+`dev-` contexts record each request as a tree in `var/log/{context}/events`: `vendor/bin/stree var/log/dev-cli-hal-app/events/latest.json`.
+
+With a cache store, an edited resource shows after you restart the server (APCu) or delete `var/tmp/{context}/cache`.
+
 ## Documentation
 
-- [Observing requests and the cache](docs/observe.md) — what each request records, and how to read it
+- [Observing requests](https://github.com/bearsunday/BEAR.EventSourcing#what-dev-observation-produces) — what each request records in the `dev-` contexts
 - API docs — `composer doc` generates them in `docs/`; start at `docs/index.html` (generated)
 
 ## Links

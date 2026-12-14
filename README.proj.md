@@ -39,3 +39,4 @@ Open http://127.0.0.1:8080/ in a browser. `composer run-script --list` shows the
 ## Links
 
 - [BEAR.Sunday](https://bearsunday.github.io/)
+- [BEAR.Kata](https://github.com/bearsunday/BEAR.Kata) — implementation patterns with source and tests, also installable as a Claude Code plugin

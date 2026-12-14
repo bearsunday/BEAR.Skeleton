@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Story tests in `tests/Story/`: each story in `Stories.php` is a URI that follows links. `ResourceStoryTest` runs it in process and compares the requests made with the approved snapshot in `tests/Story/golden/`; `HttpStoryTest` runs it over HTTP and logs the exchange in `tests/Http/log/http/`
 - `composer story:accept` approves a changed snapshot, and `composer story:docs` generates Story Docs in `docs/stories/`
+- `AGENTS.md` (imported by `CLAUDE.md`) points coding agents at the README, `composer tests`, the BEAR.Sunday manual for LLMs, and BEAR.Kata
 
 ### Changed
 - `tests/Hypermedia/WorkflowTest` and `tests/Http/WorkflowTest` are replaced by the story tests

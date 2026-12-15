@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `tests/Hypermedia/WorkflowTest` and `tests/Http/WorkflowTest` are replaced by the story tests
 - The `dev-` context records each request's resource requests together with their cache decisions (bear/event-sourcing `DevObservationModule`, added to `require-dev`) in `var/log/{context}/events`, instead of the cache decisions alone in `var/log/{context}/query-repository`
 - Requires PHP 8.3
-- Every other dependency now names the newest version it can resolve to instead of a range: `bear/*`, `ray/*`, `symfony/cache` 7.4 or 8 and PHPUnit 12 or 13 (8 and 13 on PHP 8.4 and later), Psalm 7 with `bear/security` 0.4, PHPStan and PHPMD. `composer tests`'s `phpmd` script moved to PHPMD 3's `analyze` CLI
+- Every other dependency now names the newest version it can resolve to instead of a range: `bear/*`, `ray/*`, `symfony/cache` 7.4 or 8 and PHPUnit 12 or 13 (8 and 13 on PHP 8.4.1 and later), Psalm 7 with `bear/security` 0.4, PHPStan and PHPMD. `composer tests`'s `phpmd` script moved to PHPMD 3's `analyze` CLI
 - Requires bear/devtools 1.9 and bear/event-sourcing 0.4
 - Code is checked with bear/coding-standard (`<rule ref="BearSunday">`): the Doctrine standard plus the BEAR.Sunday rules, including the excludes `phpcs.xml` used to list itself
 - `roave/security-advisories` removed from `require-dev`

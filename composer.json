@@ -65,7 +65,7 @@
             "./vendor/bin/psalm --show-info=true",
             "./vendor/bin/phpstan analyse -c phpstan.neon"
         ],
-        "phpmd": "php -d error_reporting=22527 ./vendor/bin/phpmd analyze --format text --ruleset ./phpmd.xml --threads 1 src",
+        "phpmd": "php -d \"error_reporting=E_ALL & ~E_DEPRECATED & ~E_NOTICE\" ./vendor/bin/phpmd analyze --format text --ruleset ./phpmd.xml --threads 1 src",
         "security": "./vendor/bin/bear.security-scan src",
         "tests": [
             "@cs",

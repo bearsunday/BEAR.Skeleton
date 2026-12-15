@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - A new project starts without the Skeleton's `CHANGELOG.md`
+- `composer phpmd`, and with it `composer tests`, passes on PHP 8.6: PHPMD runs in one process (`--threads 1`)
 
 ## [1.19.0] - 2026-12-15
 

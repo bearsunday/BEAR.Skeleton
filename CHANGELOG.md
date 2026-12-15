@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `src/Module/ProdModule.php` installs `ReadOnlyAppModule`, so a `prod-` context writes `var/tmp` and `var/log` under `sys_get_temp_dir()` and the project can be packed with `Compiler::phar()`. To write elsewhere, pass the directories to `ReadOnlyAppModule`
+
 ### Removed
 - `composer metrics` and `phpmetrics.json`. PhpMetrics was not installed, so the script failed, and so did `composer build`, which ran it last
 

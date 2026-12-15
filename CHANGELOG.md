@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `src/Module/ProdModule.php` installs `ReadOnlyAppModule`, so a `prod-` context writes `var/tmp` and `var/log` under `sys_get_temp_dir()` and the project can be packed with `Compiler::phar()`. To write elsewhere, pass the directories to `ReadOnlyAppModule`
 
+### Removed
+- `composer metrics` and `phpmetrics.json`. PhpMetrics was not installed, so the script failed, and so did `composer build`, which ran it last
+
+### Fixed
+- A new project starts without the Skeleton's `CHANGELOG.md`
+- `composer phpmd`, and with it `composer tests`, passes on PHP 8.6 without notices: PHPMD runs in one process (`--threads 1`) and hides PHP notices
+
 ## [1.19.0] - 2026-12-15
 
 ### Added

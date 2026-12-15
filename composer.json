@@ -56,7 +56,6 @@
         "pcov": "php -dextension=pcov.so -d pcov.enabled=1 ./vendor/bin/phpunit --coverage-text --coverage-html=build/coverage  --coverage-clover=coverage.xml",
         "cs": "./vendor/bin/phpcs",
         "cs-fix": "./vendor/bin/phpcbf src tests",
-        "metrics": "./vendor/bin/phpmetrics --report-html=build/metrics --exclude=Exception src",
         "clean": [
             "./vendor/bin/phpstan clear-result-cache",
             "./vendor/bin/psalm --clear-cache",
@@ -66,7 +65,7 @@
             "./vendor/bin/psalm --show-info=true",
             "./vendor/bin/phpstan analyse -c phpstan.neon"
         ],
-        "phpmd": "php -d error_reporting=22527 ./vendor/bin/phpmd analyze --format text --ruleset ./phpmd.xml src",
+        "phpmd": "php -d \"error_reporting=E_ALL & ~E_DEPRECATED & ~E_NOTICE\" ./vendor/bin/phpmd analyze --format text --ruleset ./phpmd.xml --threads 1 src",
         "security": "./vendor/bin/bear.security-scan src",
         "tests": [
             "@cs",
@@ -79,8 +78,7 @@
             "@cs",
             "@sa",
             "@pcov",
-            "@compile",
-            "@metrics"
+            "@compile"
         ],
         "serve": "COMPOSER_PROCESS_TIMEOUT=0 php -dzend_extension=xdebug.so -S 127.0.0.1:8080 -t public",
         "app": "php bin/app.php",
@@ -103,7 +101,6 @@
         "sa": "Run static analysis",
         "phpmd": "Detect code quality issues",
         "security": "Run security scan",
-        "metrics": "Build metrics report",
         "clean": "Clear cache files",
         "serve": "Start built-in server in dev-cache-hal-app",
         "app": "Request app resource",

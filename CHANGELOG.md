@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.20.0] - 2026-12-17
 
 ### Added
 - A story row can upload files with `files` (field name => path), which `ResourceStoryTest` passes to `assertStory()`
@@ -99,7 +99,7 @@ write directory. Without `APP_WRITE_DIR` nothing changes: the application writes
 - Keep `.github` on project installation
 - psalm.xml taint analysis configuration
 
-[Unreleased]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.19.0...HEAD
+[1.20.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.19.0...1.20.0
 [1.19.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.18.0...1.19.0
 [1.18.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.17.0...1.18.0
 [1.17.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.16.0...1.17.0

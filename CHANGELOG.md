@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.21.0] - 2026-12-17
 
 ### Changed
 - Requires `bear/event-sourcing` ^0.5 and `bear/devtools` ^1.12, so a new project gets `bear/query-repository` 1.22. `DevModule` passes itself to `DevObservationModule`, as 0.5 requires
@@ -109,6 +109,7 @@ write directory. Without `APP_WRITE_DIR` nothing changes: the application writes
 - Keep `.github` on project installation
 - psalm.xml taint analysis configuration
 
+[1.21.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.20.1...1.21.0
 [1.20.1]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.20.0...1.20.1
 [1.20.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.19.0...1.20.0
 [1.19.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.18.0...1.19.0

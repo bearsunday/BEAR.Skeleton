@@ -14,6 +14,6 @@ final class DevModule extends AbstractAppModule
 {
     protected function configure(): void
     {
-        $this->install(new DevObservationModule($this->appMeta->logDir . '/events'));
+        $this->install(new DevObservationModule($this->appMeta->logDir . '/events', $this));
     }
 }

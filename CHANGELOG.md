@@ -104,6 +104,7 @@ write directory. Without `APP_WRITE_DIR` nothing changes: the application writes
 - Keep `.github` on project installation
 - psalm.xml taint analysis configuration
 
+[Unreleased]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.20.0...1.x
 [1.20.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.19.0...1.20.0
 [1.19.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.18.0...1.19.0
 [1.18.0]: https://github.com/bearsunday/BEAR.Skeleton/compare/1.17.0...1.18.0

@@ -8,13 +8,11 @@ use BEAR\Package\AbstractAppModule;
 use BEAR\Package\PackageModule;
 use Koriym\EnvJson\EnvJson;
 
-use function dirname;
-
 final class AppModule extends AbstractAppModule
 {
     protected function configure(): void
     {
-        (new EnvJson())->load(dirname(__DIR__, 2));
+        (new EnvJson())->load($this->appMeta->appDir);
         $this->install(new PackageModule());
     }
 }

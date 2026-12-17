@@ -22,7 +22,6 @@ class ResourceStoryTest extends AbstractStoryTest
     #[DataProviderExternal(Stories::class, 'followable')]
     public function testStory(string $uri, int $code, string $path, array $body, mixed ...$meta): void
     {
-        unset($meta);
-        $this->assertStory($uri, $code, $path, $body);
+        $this->assertStory($uri, $code, $path, $body, $meta['files'] ?? []);
     }
 }

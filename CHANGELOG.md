@@ -8,7 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- A story row can upload files with `files` (field name => path), which `ResourceStoryTest` passes to `assertStory()`
 - `src/Module/ProdModule.php` installs `ReadOnlyAppModule`, so a `prod-` context writes `var/tmp` and `var/log` under `sys_get_temp_dir()` and the project can be packed with `Compiler::phar()`. To write elsewhere, pass the directories to `ReadOnlyAppModule`
+
+### Changed
+- Requires `bear/devtools` ^1.11.1 and `bear/coding-standard` ^0.2
 
 ### Removed
 - `composer metrics` and `phpmetrics.json`. PhpMetrics was not installed, so the script failed, and so did `composer build`, which ran it last
